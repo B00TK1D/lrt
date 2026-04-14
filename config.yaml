@@ -1,0 +1,4 @@
+token: DISCORD_BOT_TOKEN
+interval: 10
+endpoints:
+  test: https://example.api/count.json

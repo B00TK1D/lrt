@@ -1,0 +1,4 @@
+example:
+    trigger: new.test.count > old.test.count
+    template: Example alert, new count is {{ .new.test.count }} and old count is {{ .old.test.count }}
+    targets: testing.text-channels.lrt
