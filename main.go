@@ -24,7 +24,7 @@ type Config struct {
 }
 
 type AlertRule struct {
-	Trigger     string `yaml:"trigger"`
+	Trigger  string `yaml:"trigger"`
 	Template string `yaml:"template"`
 	Targets  string `yaml:"targets"`
 }
@@ -97,7 +97,9 @@ func loadAlerts() {
 		alerts = make(Alerts)
 		return
 	}
-	yaml.Unmarshal(data, &alerts)
+	if err := yaml.Unmarshal(data, &alerts); err != nil || alerts == nil {
+		alerts = make(Alerts)
+	}
 }
 
 func saveAlerts() {
@@ -531,7 +533,7 @@ func handleAddAlertSlash(s *discordgo.Session, i *discordgo.InteractionCreate) {
 	}
 
 	alert := AlertRule{
-		Trigger:     triggerStr,
+		Trigger:  triggerStr,
 		Template: templateStr,
 		Targets:  targets,
 	}
